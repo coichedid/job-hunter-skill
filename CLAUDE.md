@@ -86,12 +86,40 @@ Triggered by: first run, or "atualize meu perfil"
 - When adding a new reference file, register it in SKILL.md's loading section
 - Scripts in scripts/ are helpers — the reasoning lives in SKILL.md
 
+## Packaging the skill
+
+The installable `job-hunter.skill` file must be regenerated before every
+commit to main and every push to GitHub. It is a ZIP archive of the
+`skills/job-hunter/` folder, excluding `data/` (personal data never ships).
+
+Run from the repository root:
+
+~~~bash
+cd skills
+zip -r ../job-hunter.skill job-hunter/ --exclude "job-hunter/data/*"
+cd ..
+~~~
+
+The resulting `job-hunter.skill` sits at the repository root alongside
+`CLAUDE.md` and `ROADMAP.md`. It is the file users install via
+`anthropic-skills install job-hunter.skill`.
+
+**Packaging checklist (before commit/push to main):**
+
+1. Make sure all changes to `skills/job-hunter/` are saved and tested.
+2. Run the `zip` command above to regenerate `job-hunter.skill`.
+3. Stage both the changed source files and the updated `.skill` file.
+4. Commit and push.
+
+Never push to main without regenerating the `.skill` file — the
+installable package and the source must always be in sync.
+
 ## Implementation order
 
 Follow the phases in ROADMAP.md strictly. Do not start Phase 2 before
 Phase 1 behaviors are working and validated.
 
-Current phase: 1
+Current phase: 3
 
 Start here: skills/job-hunter/SKILL.md
 

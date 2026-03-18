@@ -1,0 +1,145 @@
+{
+  "description": "Fit-scorer evaluation cases for job-hunter skill. Each case defines an input job + profile fragment and the expected scoring outcome. Run with fit_scorer.py and assert results match expected ranges.",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "eval-001",
+      "description": "Exact-match Head of Data at a fintech — should be Strong fit",
+      "job": {
+        "job_title": "Head of Data",
+        "company": "Fintech Pagamentos S.A.",
+        "location": "Brasil (Remoto)",
+        "job_url": "https://example.com/job/1",
+        "description": "Buscamos um Head of Data para liderar nossa área de dados. Responsável por definir a estratégia de dados, liderar um time de 20 engenheiros e cientistas de dados, garantir governança de dados, implantar plataforma de dados em Databricks e Apache Spark, definir OKRs e apresentar resultados para o C-level. A empresa é uma fintech de pagamentos com operação 100% remota. Remuneração competitiva, contrato CLT."
+      },
+      "expected": {
+        "overall_score_min": 8.0,
+        "overall_score_max": 10.0,
+        "label": "Strong fit",
+        "disqualified": false
+      }
+    },
+    {
+      "id": "eval-002",
+      "description": "Director-level consulting data role, remote — should be Moderate fit (consulting model mismatch)",
+      "job": {
+        "job_title": "Director Data Consultant",
+        "company": "EPAM Systems",
+        "location": "Brasil (Remoto)",
+        "job_url": "https://example.com/job/2",
+        "description": "We are seeking a Director of Data Consulting to join our remote team. This leadership role offers the opportunity to shape data-driven strategies for global clients. You will lead enterprise data platform design and delivery, manage teams of 70+ FTEs, define data lake and analytics architectures using cloud providers, Databricks and Spark. At least 12 years of IT experience required."
+      },
+      "expected": {
+        "overall_score_min": 6.0,
+        "overall_score_max": 7.9,
+        "label": "Moderate fit",
+        "disqualified": false
+      }
+    },
+    {
+      "id": "eval-003",
+      "description": "Computer Vision ML Manager — should be Weak fit (wrong specialty)",
+      "job": {
+        "job_title": "Data Science Manager - Computer Vision",
+        "company": "BigBev Corp",
+        "location": "São Paulo, Brasil (Híbrido)",
+        "job_url": "https://example.com/job/3",
+        "description": "The Computer Vision Data Science Manager will lead a team of deep learning scientists. Deep expertise in computer vision, object detection, PyTorch, TensorFlow required. Build and deploy production CNN and transformer-based models. PhD strongly preferred. The company is a global beverage manufacturer."
+      },
+      "expected": {
+        "overall_score_min": 0.0,
+        "overall_score_max": 5.9,
+        "label_not": "Strong fit",
+        "disqualified": false
+      }
+    },
+    {
+      "id": "eval-004",
+      "description": "Role requiring Spanish — disqualified by language (Spanish mandatory, not in profile)",
+      "job": {
+        "job_title": "Gerente de Transformação IA (Latam)",
+        "company": "Big4 Consulting Brasil",
+        "location": "Brasil (Remoto)",
+        "job_url": "https://example.com/job/4",
+        "description": "Liderar iniciativas de IA em vários países da América Latina. Espanhol fluente é OBRIGATÓRIO (mandatory). Experiência em projetos regionais LATAM. Viagens frequentes. Português é diferencial."
+      },
+      "expected": {
+        "note": "Spanish is mandatory but not in user language profile. Expected disqualified or very low score (≤ 4.0).",
+        "overall_score_max": 4.0
+      }
+    },
+    {
+      "id": "eval-005",
+      "description": "Senior Director Enterprise Architecture, remote — should be Moderate fit (wrong industry, correct seniority + TOGAF)",
+      "job": {
+        "job_title": "Senior Director, Enterprise Architecture",
+        "company": "Fortrea Holdings",
+        "location": "Brasil (Remoto)",
+        "job_url": "https://example.com/job/5",
+        "description": "The Senior Director & Head of Enterprise Architecture is Fortrea's most senior architecture role. Define and govern the enterprise technology blueprint. Chair the Architecture Review Board (ARB). 10+ years in Enterprise Architecture required. Extensive TOGAF experience mandatory. Reports to VP Technology. Lead a global EA team. Fortrea is a Contract Research Organisation in life sciences and pharma."
+      },
+      "expected": {
+        "overall_score_min": 6.5,
+        "overall_score_max": 7.9,
+        "label": "Moderate fit",
+        "disqualified": false,
+        "note": "Strong TOGAF + seniority match but pharma/CRO industry is not in target_industries"
+      }
+    },
+    {
+      "id": "eval-006",
+      "description": "CTO requiring React/Node.js frontend stack — moderate or weak (industry great, stack mismatch)",
+      "job": {
+        "job_title": "CTO",
+        "company": "Fintech Checkout Startup",
+        "location": "Brasil (Remoto)",
+        "job_url": "https://example.com/job/6",
+        "description": "CTO para liderar a estratégia tecnológica de uma empresa de checkout de pagamentos. Mínimo de 7 anos de experiência com React, Node.js, JavaScript e TypeScript OBRIGATÓRIO. Liderar time de engenharia. Plataforma de pagamentos de alto volume. Contrato PJ, até BRL 40.000/mês + equity."
+      },
+      "expected": {
+        "overall_score_min": 4.0,
+        "overall_score_max": 7.5,
+        "note": "Industry and seniority are ideal but React/Node.js hard requirement is a stack mismatch"
+      }
+    },
+    {
+      "id": "eval-007",
+      "description": "Analyst role — should be Poor fit or Disqualified (too junior)",
+      "job": {
+        "job_title": "Analista de Dados Jr",
+        "company": "Empresa Qualquer",
+        "location": "São Paulo (Presencial)",
+        "job_url": "https://example.com/job/7",
+        "description": "Analista de Dados Júnior para apoiar time de BI. Criação de dashboards no Power BI. Conhecimento básico de SQL. Ensino superior em andamento. Regime CLT, 1-2 anos de experiência. Trabalho presencial em São Paulo."
+      },
+      "expected": {
+        "overall_score_max": 3.9,
+        "note": "Junior role, on-site, seniority and modality mismatch"
+      }
+    },
+    {
+      "id": "eval-008",
+      "description": "Gerente de Dados at payments company — should be Moderate or Strong fit",
+      "job": {
+        "job_title": "Gerente de Dados",
+        "company": "Valid Soluções",
+        "location": "São Paulo, Brasil (Híbrido)",
+        "job_url": "https://example.com/job/8",
+        "description": "Liderar a estratégia corporativa de análise de dados alinhada aos objetivos do negócio. Gerenciar time multidisciplinar de analistas, cientistas e engenheiros de dados. Apresentar resultados para alta liderança. Garantir governança e conformidade. Avaliar e implementar novas tecnologias de dados. Valid atua em Bancos e Meios de Pagamento."
+      },
+      "expected": {
+        "overall_score_min": 7.0,
+        "overall_score_max": 10.0,
+        "note": "Payments industry (target), data leadership scope, hybrid modality — strong alignment expected"
+      }
+    }
+  ],
+  "how_to_run": [
+    "1. For each case, build a jobs.json with the job object from 'job'.",
+    "2. Run: python scripts/fit_scorer.py --jobs jobs.json --profile data/user_profile.json",
+    "3. Compare overall_score and label against the 'expected' fields.",
+    "4. A case passes if all defined expected constraints are met.",
+    "Tolerance: ±0.5 on score thresholds is acceptable given LLM non-determinism.",
+    "Tip: run with --model claude-opus-4-5 for more consistent eval results."
+  ]
+}

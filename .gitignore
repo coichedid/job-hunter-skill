@@ -4,6 +4,7 @@ skills/job-hunter/data/site_registry.json
 skills/job-hunter/data/site_maps/
 skills/job-hunter/data/history/
 skills/job-hunter/data/seen_jobs.json
+skills/job-hunter/data/raw_jobs*.json
 
 # python
 __pycache__/
