@@ -1,0 +1,15 @@
+# dados pessoais — nunca commitar
+skills/job-hunter/data/user_profile.json
+skills/job-hunter/data/site_registry.json
+skills/job-hunter/data/site_maps/
+skills/job-hunter/data/history/
+skills/job-hunter/data/seen_jobs.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.env
+
+# sistema
+.DS_Store
