@@ -59,7 +59,7 @@ Round to one decimal place.
 | role_alignment      | 30%    | Do responsibilities and scope match the user's target roles and experience? |
 | seniority_match     | 20%    | Does required seniority align? Penalise both under- and over-levelling. |
 | industry_fit        | 15%    | Is the company in a preferred industry? Instant 0 if in excluded_industries. |
-| modality_match      | 15%    | Does work modality match modality_accepted? |
+| modality_match      | 15%    | Does work modality match any of modality_preference? |
 | skills_overlap      | 10%    | Overlap between required hard skills and the user's declared skills. |
 | compensation_signal | 10%    | If salary mentioned, does it meet minimum? If not mentioned, use 6 (neutral). |
 
@@ -89,6 +89,9 @@ def profile_to_summary(profile: dict) -> str:
     seniority = profile.get("seniority", [])
     seniority_str = ", ".join(seniority) if isinstance(seniority, list) else str(seniority)
 
+    modality = profile.get("modality_preference", [])
+    modality_str = ", ".join(modality) if isinstance(modality, list) else str(modality)
+
     langs = [f"{l['language']} ({l['level']})" for l in profile.get("languages", [])]
     hard_skills = ", ".join(profile.get("skills", {}).get("hard", [])[:30])
 
@@ -107,7 +110,7 @@ def profile_to_summary(profile: dict) -> str:
         f"Seniority: {seniority_str}",
         f"Target industries: {', '.join(profile.get('target_industries', []))}",
         f"Excluded industries: {excl_industries}",
-        f"Modality accepted: {', '.join(profile.get('modality_accepted', []))}",
+        f"Modality accepted: {modality_str}",
         f"Languages: {', '.join(langs)}",
         f"Hard skills: {hard_skills}",
         f"Exclusion criteria: {excl_criteria}",

@@ -25,7 +25,7 @@ Score each dimension from 0 to 10. Then compute a weighted overall score.
 | **Role alignment** | 30% | Does the role title and set of responsibilities match what the user is looking for? Is the scope of the job consistent with their target roles? |
 | **Seniority match** | 20% | Does the expected seniority align with the user's level? Penalize both under-leveling (user is overqualified) and over-leveling (user is underqualified) |
 | **Industry fit** | 15% | Is the company in a preferred industry? Is it in an excluded industry (instant disqualifier)? |
-| **Modality match** | 15% | Does the work modality (remote/hybrid/onsite) match the user's preference? |
+| **Modality match** | 15% | Does the work modality (remote/hybrid/onsite) match any of the user's accepted modalities? |
 | **Skills overlap** | 10% | How much of the required skill set overlaps with the user's declared skills? |
 | **Compensation signal** | 10% | If salary is mentioned, does it meet the user's minimum expectation? If not mentioned, do not penalize. |
 
