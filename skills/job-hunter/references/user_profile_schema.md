@@ -33,7 +33,7 @@ and Behavior 4 (onboarding output).
   "excluded_industries": [
     "string — segments the user explicitly wants to avoid"
   ],
-  "modality_preference": "string — one of: remote | hybrid | onsite | any",
+  "modality_preference": "string | array — accepted modalities. Allowed values: remote | hybrid | onsite | any. Can be a single string or an array when the user accepts multiple modalities.",
   "salary_expectation": {
     "currency": "string | null — ISO 4217, e.g. BRL",
     "min": "number | null — minimum acceptable gross monthly salary",
@@ -65,7 +65,7 @@ and Behavior 4 (onboarding output).
 - `search_terms` must have at least one entry — these drive the actual site queries.
 - `target_roles` must have at least one entry — used only for scoring, not querying.
 - `seniority` must be one of the allowed values, or an array of allowed values.
-- `modality_preference` must be one of the allowed values.
+- `modality_preference` must be one of the allowed values, or an array of allowed values.
 - `experience_summary` must be non-empty — it is the most important field
   for LLM-based fit scoring.
 - `salary_expectation` and `contact` fields may be null — never prompt
@@ -92,7 +92,7 @@ and Behavior 4 (onboarding output).
   "seniority": ["senior manager", "director", "executive"],
   "target_industries": ["fintechs", "SaaS B2B", "healthtech"],
   "excluded_industries": ["betting", "tobacco"],
-  "modality_preference": "hybrid",
+  "modality_preference": ["remote", "hybrid"],
   "salary_expectation": {
     "currency": "BRL",
     "min": 35000,

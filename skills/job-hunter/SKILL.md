@@ -76,7 +76,7 @@ proceeding. Adapt wording naturally — these are not rigid scripts.
 2. "Quais cargos você está buscando? (pode listar mais de um)"
 3. "Qual nível de senioridade? (júnior, pleno, sênior, diretor, VP, C-level...)"
 4. "Em quais segmentos de mercado você prefere atuar? Há algum que quer evitar?"
-5. "Prefere trabalho remoto, híbrido ou presencial? Aceita realocar?"
+5. "Prefere trabalho remoto, híbrido ou presencial? Pode selecionar mais de uma opção. Aceita realocar?"
 6. "Descreva brevemente sua experiência mais relevante e suas principais habilidades."
 7. "Que termos amplos você usaria para buscar vagas na sua área? (ex: 'dados', 'analytics', 'produto') — esses serão usados como queries de busca nos sites."
 
