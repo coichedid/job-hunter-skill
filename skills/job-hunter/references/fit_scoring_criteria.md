@@ -6,6 +6,13 @@ Fit scoring is **LLM-based, not keyword-based**. The agent reads the full
 job description and reasons about fit against the user profile summary.
 No exact match counting. No keyword lists. Judgment only.
 
+## Pre-condition: description required
+
+**Do NOT score a job if its `description_unavailable` flag is `true` or if the
+`description` field contains fewer than 100 words.** A title alone is not enough
+to score. Jobs without a full description are listed separately in the report's
+"Descriptions unavailable" section. Never assign a label to them.
+
 ## Input
 
 - Full job description text (extracted from the job detail page)
@@ -47,11 +54,25 @@ other dimensions. Add a disqualifier flag in the output.
 
 | Score | Label | Meaning |
 |-------|-------|---------|
-| 8.0 – 10.0 | Strong fit | Actively pursue. All major dimensions aligned. |
-| 6.0 – 7.9 | Moderate fit | Worth reviewing. One or two dimensions misaligned. |
-| 4.0 – 5.9 | Weak fit | Marginal. Notable gaps in key dimensions. |
-| 0.0 – 3.9 | Poor fit | Not recommended. Include only in report, not summary. |
+| 8.5 – 10.0 | Strong fit | Actively pursue. Role, seniority, and modality all aligned. |
+| 7.0 – 8.4 | Moderate fit | Worth reviewing. One dimension misaligned but core function matches. |
+| 5.0 – 6.9 | Weak fit | Marginal. Function or seniority off. Review only if pipeline is thin. |
+| 0.0 – 4.9 | Poor fit | Not recommended. Include only in report, never in summary. |
 | 0.0 (disqualified) | Disqualified | Hard disqualifier triggered. |
+
+## Score caps by role_alignment
+
+These caps apply **after** the weighted formula, overriding the computed score
+if the cap is lower:
+
+| role_alignment score | Maximum overall_score allowed |
+|----------------------|-------------------------------|
+| 0 – 4 | 4.0 — role function is misaligned; other dimensions irrelevant |
+| 5 – 6 | 6.5 — partial alignment; cannot reach "Strong fit" |
+| 7+ | no cap — full formula applies |
+
+**A job can never be "Strong fit" if role_alignment < 8.**
+**A job can never be "Moderate fit" if role_alignment < 6.**
 
 ## Output format (per job)
 
@@ -78,10 +99,18 @@ other dimensions. Add a disqualifier flag in the output.
 
 ## Scoring guidelines
 
-**Role alignment — what to look for:**
-- Responsibilities that match the user's `experience_summary`
-- Decision-making authority appropriate to the target role
-- Team size / scope signals in the description
+**Role alignment — calibration table:**
+
+| Situation | Score |
+|-----------|-------|
+| Different function entirely (e.g. Revenue, Cloud Infra, Sales for a Data profile) | 1 – 2 |
+| Adjacent function (e.g. Product Analytics for a pure Data Engineering profile) | 3 – 4 |
+| Same broad function but different domain or scope | 5 – 6 |
+| Same function, some title/scope divergence | 7 |
+| Direct match on title, responsibilities, and decision scope | 8 – 10 |
+
+Role alignment is the **anchor dimension**. When in doubt, score it low — a
+generous role_alignment inflates the overall score for unsuitable jobs.
 
 **Seniority — how to read signals:**
 - Years of experience required
@@ -103,4 +132,6 @@ other dimensions. Add a disqualifier flag in the output.
 - Always name the biggest strength ("the Director-level scope aligns well...")
 - Always name the main gap ("...but the on-site requirement conflicts with
   the user's hybrid preference")
+- If role_alignment was the binding cap, say so explicitly: "role function
+  (Cloud Infrastructure) does not match the user's Data/Analytics profile"
 - Do not repeat raw numbers — interpret them

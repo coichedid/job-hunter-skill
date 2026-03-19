@@ -41,10 +41,10 @@ from pathlib import Path
 DEFAULT_MODEL = "claude-haiku-4-5"
 
 SCORE_LABELS = [
-    (8.0, 10.0, "Strong fit"),
-    (6.0,  7.9, "Moderate fit"),
-    (4.0,  5.9, "Weak fit"),
-    (0.0,  3.9, "Poor fit"),
+    (8.5, 10.0, "Strong fit"),
+    (7.0,  8.4, "Moderate fit"),
+    (5.0,  6.9, "Weak fit"),
+    (0.0,  4.9, "Poor fit"),
 ]
 
 # Scoring dimensions — shared by both modes
@@ -56,12 +56,23 @@ Round to one decimal place.
 
 | Dimension           | Weight | How to score |
 |---------------------|--------|--------------|
-| role_alignment      | 30%    | Do responsibilities and scope match the user's target roles and experience? |
+| role_alignment      | 30%    | Do responsibilities and scope match the user's target roles and experience? Different function (Revenue, Cloud Infra, Sales) = 1-2. Adjacent = 3-4. Same broad function = 5-6. Direct match = 8-10. |
 | seniority_match     | 20%    | Does required seniority align? Penalise both under- and over-levelling. |
 | industry_fit        | 15%    | Is the company in a preferred industry? Instant 0 if in excluded_industries. |
 | modality_match      | 15%    | Does work modality match any of modality_preference? |
 | skills_overlap      | 10%    | Overlap between required hard skills and the user's declared skills. |
 | compensation_signal | 10%    | If salary mentioned, does it meet minimum? If not mentioned, use 6 (neutral). |
+
+Score caps by role_alignment — apply AFTER the formula:
+- role_alignment 0-4 → cap overall_score at 4.0 (label: Poor fit)
+- role_alignment 5-6 → cap overall_score at 6.5 (label: Weak fit at most)
+- role_alignment 7+  → no cap
+
+Labels (apply cap first, then map score):
+- 8.5-10.0 → Strong fit  (requires role_alignment ≥ 8)
+- 7.0-8.4  → Moderate fit (requires role_alignment ≥ 6)
+- 5.0-6.9  → Weak fit
+- 0.0-4.9  → Poor fit
 
 Hard Disqualifiers — set overall_score to 0 and disqualified=true if ANY applies:
 - Company is in the user's excluded_industries list.

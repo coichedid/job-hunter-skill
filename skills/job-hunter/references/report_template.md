@@ -18,7 +18,7 @@ Search terms used: <term1>, <term2>, ...
 
 ---
 
-## Strong fits (score ≥ 8.0)
+## Strong fits (score ≥ 8.5)
 
 ### <Job Title> — <Company>
 - **Score:** <X.X> / 10
@@ -30,7 +30,7 @@ Search terms used: <term1>, <term2>, ...
 
 ---
 
-## Moderate fits (score 6.0 – 7.9)
+## Moderate fits (score 7.0 – 8.4)
 
 ### <Job Title> — <Company>
 - **Score:** <X.X> / 10
@@ -42,7 +42,7 @@ Search terms used: <term1>, <term2>, ...
 
 ---
 
-## Weak fits (score 4.0 – 5.9)
+## Weak fits (score 5.0 – 6.9)
 
 List only — no detail block.
 
@@ -59,6 +59,17 @@ List only — reason included.
 | Title | Company | Site | Reason |
 |-------|---------|------|--------|
 | <title> | <company> | <site> | <disqualifier_reason> |
+
+---
+
+## Descriptions unavailable
+
+Jobs whose full description could not be collected (login wall, page error, or
+content under 100 words). Not scored.
+
+| Title | Company | Site | Reason |
+|-------|---------|------|--------|
+| <title> | <company> | <site> | <reason: login_wall | page_error | snippet_only> |
 
 ---
 
