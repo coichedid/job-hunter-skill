@@ -11,13 +11,15 @@ which behavior the user wants and execute it fully, step by step.
 
 ## Reference files
 
-Load these files before executing any behavior:
+**MANDATORY — read ALL of these files before executing any behavior. Do not skip
+or summarize them. They are the authoritative contracts for data formats, scoring
+logic, and report structure. If you have not read a file yet, read it now.**
 
 - `references/user_profile_schema.md` — contract for user_profile.json
 - `references/site_registry_schema.md` — contract for site_registry.json
 - `references/site_map_schema.md` — contract for site_map JSON files
 - `references/fit_scoring_criteria.md` — how to evaluate job fit
-- `references/report_template.md` — daily report structure
+- `references/report_template.md` — daily report structure and summary format
 
 ## Data paths
 
@@ -145,7 +147,9 @@ Navigate the site using screenshots and DOM inspection. Your goal is to map:
 - The search entry point (URL or element to click)
 - The search input field (how to type a query)
 - How to submit the search
-- Available filters (location, modality, seniority, date posted, etc.)
+- Available filters (location, modality, seniority, **date_posted**, etc.) —
+  pay special attention to the `date_posted` filter: record the exact option
+  for "last 24 hours" in `filters[].options.last_24h`
 - The results list structure (how to identify each job card)
 - Fields available per job card (title, company, location, URL, date)
 - How to open a job detail and where the full description lives
@@ -271,8 +275,11 @@ From the user profile, derive:
 - Primary search terms: use `search_terms` (broad keywords like "data", "analytics").
   Do NOT use `target_roles` as queries — job titles are not standardized across sites
   and produce poor recall. `target_roles` are used only in Step 5 (fit scoring).
-- Mandatory filters: location preference, modality preference
+- Mandatory filters: location preference, modality preference, **date_posted: last 24 hours**
 - Optional filters: seniority, industry (if the site supports them)
+
+The `date_posted` filter to "last 24 hours" is **non-negotiable** — it ensures
+the hunt always surfaces fresh opportunities and avoids re-scoring stale jobs.
 
 ### Step 3 — Execute searches
 
@@ -280,7 +287,13 @@ For each validated site × each search term:
 
 1. Open the site using Claude in Chrome
 2. Navigate using the site_map (do not improvise — follow the map exactly)
-3. Apply filters from the user profile
+3. Apply filters in this order:
+   a. **Date posted → last 24 hours** (mandatory — always apply first)
+   b. Modality (from `user_profile.modality_preference`)
+   c. Location if the site supports it
+   d. Seniority / industry if available
+   - If the site's `date_posted` filter has `available: false` or `last_24h: null`,
+     skip the date filter for that site and note it in Step 3B.
 4. Collect all results across pages (up to `max_pages` defined in site_map)
 5. For each job found: store title, company, location, URL, date posted, snippet
 
@@ -317,6 +330,10 @@ For each collected job:
 2. Extract the full job description text
 
 ### Step 5 — Fit scoring (agent-native batch mode)
+
+**Before scoring: re-read `references/fit_scoring_criteria.md` now.** Apply the
+exact dimensions, weights, hard-disqualifier rules, and score labels defined there.
+Do not use approximations or defaults from memory.
 
 Generate a single batch prompt covering all collected jobs:
 
@@ -357,6 +374,10 @@ Remove duplicate jobs (same role at the same company) across sites.
 Keep the entry with the most complete information.
 
 ### Step 7 — Generate report
+
+**Before generating the report: re-read `references/report_template.md` now.**
+Follow its structure exactly — sections, ordering, formatting rules, and the
+compact summary message. Do not invent a different layout.
 
 Run the rest of the pipeline (dedup → report) using `process.py` with the
 agent scores produced in Step 5. Pass degraded site notes when applicable:
