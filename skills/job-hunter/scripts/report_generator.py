@@ -28,9 +28,9 @@ from pathlib import Path
 
 # ── Score thresholds ─────────────────────────────────────────────────────────
 
-STRONG_MIN   = 8.0
-MODERATE_MIN = 6.0
-WEAK_MIN     = 4.0
+STRONG_MIN   = 8.5
+MODERATE_MIN = 7.0
+WEAK_MIN     = 5.0
 
 MAX_STRONG   = 10
 MAX_MODERATE = 15
@@ -211,13 +211,13 @@ Search terms used: {terms_str}
 
 ---
 
-## Strong fits (score ≥ 8.0)
+## Strong fits (score ≥ 8.5)
 
 {_build_strong(strong)}
-## Moderate fits (score 6.0 – 7.9)
+## Moderate fits (score 7.0 – 8.4)
 
 {_build_moderate(moderate)}
-## Weak fits (score 4.0 – 5.9)
+## Weak fits (score 5.0 – 6.9)
 
 {_build_weak_table(weak)}
 ## Disqualified
@@ -259,7 +259,7 @@ Relatório completo salvo em data/history/{run_date}.md
 
     if n_strong == 0:
         print(
-            "\nNenhuma vaga atingiu forte aderência (≥ 8.0). "
+            "\nNenhuma vaga atingiu forte aderência (≥ 8.5). "
             "Considere ampliar os search_terms ou revisar os filtros de senioridade.",
             file=sys.stderr,
         )

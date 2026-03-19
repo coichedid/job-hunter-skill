@@ -325,9 +325,28 @@ Collect all degraded sites into a list for Step 7.
 
 ### Step 4 — Read job details
 
-For each collected job:
-1. Open the job URL
-2. Extract the full job description text
+**All collection happens here. No scoring, ranking, or discarding until Step 5.**
+
+For each site, visit **at minimum the first 10 job results** (or all results if
+fewer than 10 were found). For each job:
+
+1. Open the job URL using Claude in Chrome
+2. Extract the full job description text (requirements, responsibilities, about
+   the company — the complete page content, not just the card snippet)
+3. Store the description alongside the job metadata in `data/raw_jobs_<DATE>.json`
+
+**If a job page fails to load** (login wall, CAPTCHA, 404, redirect):
+- Set `description_unavailable: true` on that job record
+- Set `description` to the card snippet if available, otherwise `""`
+- Do NOT skip the job — include it in raw_jobs with the flag
+
+**Quality check — minimum description length:**
+- If the extracted `description` is under 100 words, treat it as incomplete.
+- Set `description_unavailable: true` and note the reason (e.g. "login wall",
+  "page error", "only snippet available").
+
+Save the full `raw_jobs_<DATE>.json` with all jobs and all descriptions before
+proceeding to Step 5. Do not start scoring while still collecting.
 
 ### Step 5 — Fit scoring (agent-native batch mode)
 
@@ -335,7 +354,12 @@ For each collected job:
 exact dimensions, weights, hard-disqualifier rules, and score labels defined there.
 Do not use approximations or defaults from memory.
 
-Generate a single batch prompt covering all collected jobs:
+**Jobs with `description_unavailable: true` must NOT enter the scoring batch.**
+Collect them separately. After scoring completes, add them to the report under
+a dedicated "Descriptions unavailable" section in Execution notes — do not
+assign a score or label to them.
+
+Generate a single batch prompt covering **only jobs with a full description**:
 
 ```bash
 python scripts/fit_scorer.py --batch-prompt \
