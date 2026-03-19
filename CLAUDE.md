@@ -95,14 +95,21 @@ commit to main and every push to GitHub. It is a ZIP archive of the
 Run from the repository root:
 
 ~~~bash
+# remove arquivos .skill anteriores
+rm -f job-hunter.skill skills/job-hunter/job-hunter.skill
+
+# gera na raiz
 cd skills
 zip -r ../job-hunter.skill job-hunter/ --exclude "job-hunter/data/*"
 cd ..
+
+# copia também para dentro de skills/job-hunter/
+cp job-hunter.skill skills/job-hunter/job-hunter.skill
 ~~~
 
-The resulting `job-hunter.skill` sits at the repository root alongside
-`CLAUDE.md` and `ROADMAP.md`. It is the file users install via
-`anthropic-skills install job-hunter.skill`.
+O arquivo `.skill` deve existir em dois lugares: na raiz do projeto e em
+`skills/job-hunter/`. Sempre remova os arquivos anteriores antes de gerar.
+Os usuários instalam via `npx skills add coichedid/job-hunter-skill --skill job-hunter`.
 
 **Packaging checklist (before commit/push to main):**
 

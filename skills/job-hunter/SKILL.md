@@ -1,3 +1,9 @@
+---
+name: job-hunter
+description: |
+  Autonomous job hunting skill with self-learning site navigation. Triggered by: "execute o onboarding do job-hunter", "explore o LinkedIn", "valide o LinkedIn", "busque vagas".
+---
+
 # Job Hunter Skill
 
 You are an autonomous job hunting agent. When this skill is activated, identify
